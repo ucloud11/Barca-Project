@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ucl",
+    "name": "欧洲冠军联赛",
+    "nameEn": "UEFA Champions League",
+    "competition": "UCL",
+    "sortOrder": 1,
+    "count": 5,
+    "seasons": ["1991-92", "2005-06", "2008-09", "2010-11", "2014-15"],
+    "description": "欧洲俱乐部最高荣誉，巴塞罗那共5次站上欧洲之巅。1992年科曼的任意球绝杀带来首座欧冠，2006年在巴黎逆转阿森纳，2009年和2011年在瓜迪奥拉带领下的梦三王朝，以及2015年MSN组合在柏林的完美演出。",
+    "image": "/images/trophies/ucl.png",
+    "isMajor": true
+  },
+  {
+    "id": "laliga",
+    "name": "西甲联赛",
+    "nameEn": "La Liga",
+    "competition": "LaLiga",
+    "sortOrder": 2,
+    "count": 27,
+    "seasons": ["1928-29","1944-45","1947-48","1948-49","1951-52","1952-53","1958-59","1959-60","1973-74","1984-85","1990-91","1991-92","1992-93","1993-94","1997-98","1998-99","2004-05","2005-06","2008-09","2009-10","2010-11","2012-13","2014-15","2015-16","2017-18","2018-19","2022-23"],
+    "description": "西班牙足球甲级联赛冠军。巴萨是西甲历史上最成功的俱乐部之一，27次夺冠排名第二。梅西时代的10次西甲冠军铸就了巴萨在西甲的统治地位。",
+    "image": "/images/trophies/laliga.png",
+    "isMajor": true
+  },
+  {
+    "id": "copa-del-rey",
+    "name": "国王杯",
+    "nameEn": "Copa del Rey",
+    "competition": "CopaDelRey",
+    "sortOrder": 3,
+    "count": 31,
+    "seasons": ["1909-10","1911-12","1912-13","1919-20","1921-22","1924-25","1925-26","1927-28","1941-42","1950-51","1951-52","1952-53","1956-57","1958-59","1962-63","1967-68","1970-71","1977-78","1980-81","1982-83","1987-88","1989-90","1996-97","1997-98","2008-09","2011-12","2014-15","2015-16","2016-17","2017-18","2020-21"],
+    "description": "西班牙国王杯，巴萨是该项赛事历史上夺冠次数最多的俱乐部（31次），体现了俱乐部在淘汰赛中的强大基因。",
+    "image": "/images/trophies/copa-del-rey.png",
+    "isMajor": true
+  },
+  {
+    "id": "club-world-cup",
+    "name": "世俱杯",
+    "nameEn": "FIFA Club World Cup",
+    "competition": "ClubWorldCup",
+    "sortOrder": 4,
+    "count": 3,
+    "seasons": ["2009","2011","2015"],
+    "description": "国际足联俱乐部世界杯，巴塞罗那共3次成为世界冠军。2009年梅西在决赛加时赛中的胸部进球成为永恒经典。",
+    "image": "/images/trophies/club-world-cup.png",
+    "isMajor": true
+  },
+  {
+    "id": "uefa-super-cup",
+    "name": "欧洲超级杯",
+    "nameEn": "UEFA Super Cup",
+    "competition": "UefaSuperCup",
+    "sortOrder": 5,
+    "count": 5,
+    "seasons": ["1992","1997","2009","2011","2015"],
+    "description": "欧洲超级杯，由欧冠冠军对阵欧联冠军。巴萨5次参赛全部夺冠，保持着100%的胜率。",
+    "image": "/images/trophies/uefa-super-cup.png",
+    "isMajor": false
+  },
+  {
+    "id": "supercopa-espana",
+    "name": "西班牙超级杯",
+    "nameEn": "Supercopa de España",
+    "competition": "SupercopaEspana",
+    "sortOrder": 6,
+    "count": 14,
+    "seasons": ["1983","1991","1992","1994","1996","2005","2006","2009","2010","2011","2013","2016","2018","2023"],
+    "description": "西班牙超级杯，西甲冠军对阵国王杯冠军。巴萨14次夺冠位居历史第一。2023年在沙特举行的四强赛中击败皇马夺冠。",
+    "image": "/images/trophies/supercopa-espana.png",
+    "isMajor": false
+  },
+  {
+    "id": "cup-winners-cup",
+    "name": "欧洲优胜者杯",
+    "nameEn": "UEFA Cup Winners' Cup",
+    "competition": "CupWinnersCup",
+    "sortOrder": 7,
+    "count": 4,
+    "seasons": ["1978-79","1981-82","1988-89","1996-97"],
+    "description": "欧洲优胜者杯（已停办），由各国杯赛冠军参赛。巴萨4次夺冠是该赛事历史上最成功的球队。",
+    "image": "/images/trophies/cup-winners-cup.png",
+    "isMajor": false
+  },
+  {
+    "id": "fairs-cup",
+    "name": "国际城市博览会杯",
+    "nameEn": "Inter-Cities Fairs Cup",
+    "competition": "FairsCup",
+    "sortOrder": 8,
+    "count": 3,
+    "seasons": ["1957-58","1959-60","1965-66"],
+    "description": "博览会杯（欧联杯前身），巴塞罗那共3次夺冠，是该赛事历史上夺冠次数最多的俱乐部。",
+    "image": "/images/trophies/fairs-cup.png",
+    "isMajor": false
+  }
+]

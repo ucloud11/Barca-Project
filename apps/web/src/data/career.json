@@ -1,0 +1,243 @@
+{
+  "ter-stegen": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 8, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 38, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 42, "goals": 0, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 45, "goals": 0, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 38, "goals": 0, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那", "appearances": 40, "goals": 0, "loan": false },
+    { "season": "2019-20", "club": "巴塞罗那", "appearances": 44, "goals": 0, "loan": false },
+    { "season": "2018-19", "club": "巴塞罗那", "appearances": 45, "goals": 0, "loan": false },
+    { "season": "2017-18", "club": "巴塞罗那", "appearances": 41, "goals": 0, "loan": false },
+    { "season": "2016-17", "club": "巴塞罗那", "appearances": 42, "goals": 0, "loan": false },
+    { "season": "2015-16", "club": "巴塞罗那", "appearances": 22, "goals": 0, "loan": false },
+    { "season": "2014-15", "club": "巴塞罗那", "appearances": 8, "goals": 0, "loan": false },
+    { "season": "2013-14", "club": "门兴格拉德巴赫", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2012-13", "club": "门兴格拉德巴赫", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2011-12", "club": "门兴格拉德巴赫", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2010-11", "club": "门兴格拉德巴赫", "appearances": 6, "goals": 0, "loan": false }
+  ],
+  "pena": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 0, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 5, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 20, "goals": 0, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 4, "goals": 0, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那B", "appearances": 32, "goals": 0, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那B", "appearances": 24, "goals": 0, "loan": false }
+  ],
+  "szczesny": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 28, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 12, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "尤文图斯", "appearances": 38, "goals": 0, "loan": false },
+    { "season": "2022-23", "club": "尤文图斯", "appearances": 36, "goals": 0, "loan": false },
+    { "season": "2021-22", "club": "尤文图斯", "appearances": 36, "goals": 0, "loan": false },
+    { "season": "2020-21", "club": "尤文图斯", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2019-20", "club": "尤文图斯", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2018-19", "club": "尤文图斯", "appearances": 32, "goals": 0, "loan": false },
+    { "season": "2017-18", "club": "尤文图斯", "appearances": 22, "goals": 0, "loan": false },
+    { "season": "2016-17", "club": "罗马", "appearances": 38, "goals": 0, "loan": false },
+    { "season": "2015-16", "club": "罗马", "appearances": 36, "goals": 0, "loan": false },
+    { "season": "2014-15", "club": "阿森纳", "appearances": 22, "goals": 0, "loan": false },
+    { "season": "2013-14", "club": "阿森纳", "appearances": 37, "goals": 0, "loan": false },
+    { "season": "2012-13", "club": "阿森纳", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2011-12", "club": "阿森纳", "appearances": 38, "goals": 0, "loan": false },
+    { "season": "2010-11", "club": "阿森纳", "appearances": 20, "goals": 0, "loan": false }
+  ],
+  "araujo": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 32, "goals": 3, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 30, "goals": 2, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 35, "goals": 1, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 28, "goals": 1, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 30, "goals": 4, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那", "appearances": 18, "goals": 0, "loan": false },
+    { "season": "2019-20", "club": "巴塞罗那B", "appearances": 30, "goals": 2, "loan": false },
+    { "season": "2018-19", "club": "波士顿河", "appearances": 12, "goals": 0, "loan": false }
+  ],
+  "kounde": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 35, "goals": 2, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 38, "goals": 2, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 40, "goals": 2, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 34, "goals": 4, "loan": false },
+    { "season": "2021-22", "club": "塞维利亚", "appearances": 35, "goals": 3, "loan": false },
+    { "season": "2020-21", "club": "塞维利亚", "appearances": 38, "goals": 2, "loan": false },
+    { "season": "2019-20", "club": "塞维利亚", "appearances": 32, "goals": 2, "loan": false },
+    { "season": "2018-19", "club": "波尔多", "appearances": 34, "goals": 0, "loan": false },
+    { "season": "2017-18", "club": "波尔多", "appearances": 22, "goals": 2, "loan": false }
+  ],
+  "christensen": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 18, "goals": 1, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 25, "goals": 1, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 32, "goals": 2, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 28, "goals": 1, "loan": false },
+    { "season": "2021-22", "club": "切尔西", "appearances": 28, "goals": 0, "loan": false },
+    { "season": "2020-21", "club": "切尔西", "appearances": 22, "goals": 0, "loan": false },
+    { "season": "2019-20", "club": "切尔西", "appearances": 27, "goals": 0, "loan": false },
+    { "season": "2018-19", "club": "切尔西", "appearances": 16, "goals": 0, "loan": false },
+    { "season": "2017-18", "club": "切尔西", "appearances": 30, "goals": 0, "loan": false },
+    { "season": "2016-17", "club": "门兴格拉德巴赫", "appearances": 32, "goals": 2, "loan": true },
+    { "season": "2015-16", "club": "门兴格拉德巴赫", "appearances": 34, "goals": 2, "loan": true },
+    { "season": "2014-15", "club": "切尔西", "appearances": 3, "goals": 0, "loan": false }
+  ],
+  "balde": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 34, "goals": 1, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 32, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 35, "goals": 1, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 25, "goals": 1, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那B", "appearances": 28, "goals": 0, "loan": false }
+  ],
+  "cubarsi": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 28, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 24, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 10, "goals": 0, "loan": false }
+  ],
+  "eric-garcia": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 22, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 18, "goals": 0, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 28, "goals": 0, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 26, "goals": 0, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 30, "goals": 0, "loan": false },
+    { "season": "2020-21", "club": "曼城", "appearances": 14, "goals": 0, "loan": false },
+    { "season": "2019-20", "club": "曼城", "appearances": 5, "goals": 0, "loan": false }
+  ],
+  "inigo-martinez": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 20, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 25, "goals": 1, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 22, "goals": 1, "loan": false },
+    { "season": "2022-23", "club": "毕尔巴鄂竞技", "appearances": 30, "goals": 1, "loan": false },
+    { "season": "2021-22", "club": "毕尔巴鄂竞技", "appearances": 32, "goals": 2, "loan": false },
+    { "season": "2020-21", "club": "毕尔巴鄂竞技", "appearances": 28, "goals": 1, "loan": false },
+    { "season": "2019-20", "club": "毕尔巴鄂竞技", "appearances": 34, "goals": 1, "loan": false },
+    { "season": "2018-19", "club": "毕尔巴鄂竞技", "appearances": 33, "goals": 1, "loan": false },
+    { "season": "2017-18", "club": "毕尔巴鄂竞技", "appearances": 30, "goals": 0, "loan": false },
+    { "season": "2016-17", "club": "皇家社会", "appearances": 34, "goals": 2, "loan": false },
+    { "season": "2015-16", "club": "皇家社会", "appearances": 36, "goals": 3, "loan": false },
+    { "season": "2014-15", "club": "皇家社会", "appearances": 34, "goals": 2, "loan": false }
+  ],
+  "fort": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 16, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 8, "goals": 0, "loan": false }
+  ],
+  "pedri": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 38, "goals": 8, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 36, "goals": 5, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 32, "goals": 4, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 35, "goals": 6, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 28, "goals": 4, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那", "appearances": 48, "goals": 3, "loan": false },
+    { "season": "2019-20", "club": "拉斯帕尔马斯", "appearances": 36, "goals": 4, "loan": false }
+  ],
+  "gavi": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 32, "goals": 4, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 28, "goals": 2, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 30, "goals": 3, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 42, "goals": 2, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 38, "goals": 2, "loan": false }
+  ],
+  "de-jong": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 30, "goals": 3, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 28, "goals": 2, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 32, "goals": 2, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 38, "goals": 2, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 40, "goals": 4, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那", "appearances": 45, "goals": 3, "loan": false },
+    { "season": "2019-20", "club": "巴塞罗那", "appearances": 38, "goals": 2, "loan": false },
+    { "season": "2018-19", "club": "阿贾克斯", "appearances": 42, "goals": 4, "loan": false },
+    { "season": "2017-18", "club": "阿贾克斯", "appearances": 26, "goals": 1, "loan": false },
+    { "season": "2016-17", "club": "阿贾克斯", "appearances": 18, "goals": 1, "loan": false }
+  ],
+  "olmo": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 28, "goals": 12, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 22, "goals": 8, "loan": false },
+    { "season": "2023-24", "club": "莱比锡", "appearances": 30, "goals": 10, "loan": false },
+    { "season": "2022-23", "club": "莱比锡", "appearances": 34, "goals": 8, "loan": false },
+    { "season": "2021-22", "club": "莱比锡", "appearances": 32, "goals": 5, "loan": false },
+    { "season": "2020-21", "club": "莱比锡", "appearances": 36, "goals": 12, "loan": false },
+    { "season": "2019-20", "club": "萨格勒布迪纳摩", "appearances": 35, "goals": 14, "loan": false },
+    { "season": "2018-19", "club": "萨格勒布迪纳摩", "appearances": 34, "goals": 9, "loan": false },
+    { "season": "2017-18", "club": "萨格勒布迪纳摩", "appearances": 28, "goals": 6, "loan": false }
+  ],
+  "fermin": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 24, "goals": 6, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 28, "goals": 8, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 30, "goals": 10, "loan": false },
+    { "season": "2022-23", "club": "利纳雷斯(租借)", "appearances": 35, "goals": 12, "loan": true }
+  ],
+  "casado": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 20, "goals": 1, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 18, "goals": 0, "loan": false }
+  ],
+  "garcia-mf": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 25, "goals": 2, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 20, "goals": 1, "loan": false },
+    { "season": "2023-24", "club": "赫罗纳", "appearances": 38, "goals": 5, "loan": false },
+    { "season": "2022-23", "club": "赫罗纳", "appearances": 34, "goals": 2, "loan": false },
+    { "season": "2021-22", "club": "埃瓦尔", "appearances": 36, "goals": 2, "loan": true },
+    { "season": "2020-21", "club": "布加勒斯特迪纳摩", "appearances": 8, "goals": 0, "loan": true }
+  ],
+  "bernal": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 5, "goals": 0, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那B", "appearances": 30, "goals": 2, "loan": false }
+  ],
+  "yamal": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 36, "goals": 18, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 38, "goals": 12, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 28, "goals": 5, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 1, "goals": 0, "loan": false }
+  ],
+  "lewandowski": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 34, "goals": 41, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 36, "goals": 32, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 38, "goals": 24, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 38, "goals": 28, "loan": false },
+    { "season": "2021-22", "club": "拜仁慕尼黑", "appearances": 42, "goals": 48, "loan": false },
+    { "season": "2020-21", "club": "拜仁慕尼黑", "appearances": 36, "goals": 46, "loan": false },
+    { "season": "2019-20", "club": "拜仁慕尼黑", "appearances": 44, "goals": 48, "loan": false },
+    { "season": "2018-19", "club": "拜仁慕尼黑", "appearances": 42, "goals": 38, "loan": false },
+    { "season": "2017-18", "club": "拜仁慕尼黑", "appearances": 40, "goals": 37, "loan": false },
+    { "season": "2016-17", "club": "拜仁慕尼黑", "appearances": 40, "goals": 38, "loan": false },
+    { "season": "2015-16", "club": "拜仁慕尼黑", "appearances": 40, "goals": 36, "loan": false },
+    { "season": "2014-15", "club": "拜仁慕尼黑", "appearances": 34, "goals": 21, "loan": false },
+    { "season": "2013-14", "club": "多特蒙德", "appearances": 38, "goals": 24, "loan": false },
+    { "season": "2012-13", "club": "多特蒙德", "appearances": 40, "goals": 31, "loan": false },
+    { "season": "2011-12", "club": "多特蒙德", "appearances": 38, "goals": 26, "loan": false },
+    { "season": "2010-11", "club": "多特蒙德", "appearances": 34, "goals": 8, "loan": false }
+  ],
+  "raphinha": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 37, "goals": 22, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 35, "goals": 18, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 34, "goals": 10, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 38, "goals": 8, "loan": false },
+    { "season": "2021-22", "club": "利兹联", "appearances": 35, "goals": 11, "loan": false },
+    { "season": "2020-21", "club": "利兹联", "appearances": 30, "goals": 6, "loan": false },
+    { "season": "2019-20", "club": "雷恩", "appearances": 28, "goals": 7, "loan": false },
+    { "season": "2018-19", "club": "葡萄牙体育", "appearances": 28, "goals": 5, "loan": false },
+    { "season": "2017-18", "club": "吉马良斯", "appearances": 32, "goals": 14, "loan": false },
+    { "season": "2016-17", "club": "吉马良斯B", "appearances": 24, "goals": 8, "loan": false }
+  ],
+  "torres": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 30, "goals": 12, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 32, "goals": 10, "loan": false },
+    { "season": "2023-24", "club": "巴塞罗那", "appearances": 34, "goals": 8, "loan": false },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 28, "goals": 6, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 14, "goals": 3, "loan": false },
+    { "season": "2021-22", "club": "曼城", "appearances": 6, "goals": 2, "loan": false },
+    { "season": "2020-21", "club": "曼城", "appearances": 28, "goals": 8, "loan": false },
+    { "season": "2019-20", "club": "瓦伦西亚", "appearances": 34, "goals": 4, "loan": false },
+    { "season": "2018-19", "club": "瓦伦西亚", "appearances": 28, "goals": 2, "loan": false }
+  ],
+  "fati": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 18, "goals": 4, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 15, "goals": 2, "loan": false },
+    { "season": "2023-24", "club": "布莱顿(租借)", "appearances": 22, "goals": 3, "loan": true },
+    { "season": "2022-23", "club": "巴塞罗那", "appearances": 38, "goals": 8, "loan": false },
+    { "season": "2021-22", "club": "巴塞罗那", "appearances": 22, "goals": 5, "loan": false },
+    { "season": "2020-21", "club": "巴塞罗那", "appearances": 15, "goals": 5, "loan": false },
+    { "season": "2019-20", "club": "巴塞罗那", "appearances": 24, "goals": 7, "loan": false }
+  ],
+  "victor": [
+    { "season": "2025-26", "club": "巴塞罗那", "appearances": 12, "goals": 3, "loan": false },
+    { "season": "2024-25", "club": "巴塞罗那", "appearances": 8, "goals": 1, "loan": false },
+    { "season": "2023-24", "club": "赫罗纳", "appearances": 20, "goals": 4, "loan": false },
+    { "season": "2022-23", "club": "萨瓦德尔", "appearances": 34, "goals": 10, "loan": false }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "match": {
+      "id": "classic-01",
+      "competition": {"name":"欧冠决赛","nameEn":"UCL Final","logo":"/images/logos/ucl.png","round":"决赛"},
+      "homeTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "awayTeam": {"name":"曼联","shortName":"MUN","logo":""},
+      "date":"2011-05-28","time":"20:45","timezone":"CET","venue":"温布利球场, 伦敦",
+      "status":"completed",
+      "score":{"home":3,"away":1,"halftime":{"home":1,"away":1}},
+      "scorers":[
+        {"minute":27,"player":"佩德罗","team":"home","type":"goal"},
+        {"minute":34,"player":"鲁尼","team":"away","type":"goal"},
+        {"minute":54,"player":"梅西","team":"home","type":"goal"},
+        {"minute":69,"player":"比利亚","team":"home","type":"goal"}
+      ],
+      "stats":{"possession":{"home":63,"away":37},"shots":{"home":19,"away":4},"shotsOnTarget":{"home":12,"away":1},"corners":{"home":6,"away":0},"fouls":{"home":5,"away":16},"offsides":{"home":1,"away":5},"yellowCards":{"home":0,"away":2},"redCards":{"home":0,"away":0},"passes":{"home":667,"away":301},"passAccuracy":{"home":90,"away":77}}
+    },
+    "narrative": "2011年5月28日，温布利大球场。这是瓜迪奥拉梦三王朝的巅峰之战，也是被广泛认为是俱乐部足球史上最伟大的决赛表现之一。巴萨用近乎完美的控球将曼联牢牢压制，弗格森爵士颤抖的双手成为这场比赛最令人难忘的画面之一。赛后弗格森说：'这是我见过的最好的球队。'梅西在这场决赛中打进了一记石破天惊的远射——他在禁区外拿球后突然起脚，皮球如制导导弹般飞入死角。",
+    "keyMoment": "第54分钟，梅西在禁区外摆脱防守后一记暴射破门，将比分改写为2-1。这个进球彻底击溃了曼联的心理防线。",
+    "manOfTheMatch": "梅西",
+    "attendance": 87695
+  },
+  {
+    "match": {
+      "id": "classic-02",
+      "competition": {"name":"欧冠1/8决赛次回合","nameEn":"UCL Round of 16","logo":"/images/logos/ucl.png","round":"1/8决赛次回合"},
+      "homeTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "awayTeam": {"name":"巴黎圣日耳曼","shortName":"PSG","logo":""},
+      "date":"2017-03-08","time":"20:45","timezone":"CET","venue":"诺坎普球场, 巴塞罗那",
+      "status":"completed",
+      "score":{"home":6,"away":1,"halftime":{"home":2,"away":0}},
+      "scorers":[
+        {"minute":3,"player":"苏亚雷斯","team":"home","type":"goal"},
+        {"minute":40,"player":"库尔扎瓦","team":"away","type":"ownGoal"},
+        {"minute":50,"player":"梅西","team":"home","type":"penaltyGoal"},
+        {"minute":62,"player":"卡瓦尼","team":"away","type":"goal"},
+        {"minute":88,"player":"内马尔","team":"home","type":"goal"},
+        {"minute":90,"player":"内马尔","team":"home","type":"penaltyGoal"},
+        {"minute":95,"player":"塞尔吉·罗贝托","team":"home","type":"goal"}
+      ]
+    },
+    "narrative": "足球史上最不可思议的逆转。首回合巴萨在巴黎0-4惨败，几乎没有人相信他们能在主场翻盘。但在诺坎普的夜晚，奇迹发生了。巴萨在最后7分钟连进3球，塞尔吉·罗贝托在第95分钟的绝杀让整个诺坎普陷入了疯狂。6-1，总比分6-5！这就是'诺坎普奇迹'，一场将永远被铭记的比赛。",
+    "keyMoment": "第95分钟，内马尔挑传禁区，塞尔吉·罗贝托飞身捅射破门！整个诺坎普爆炸了——6-1！",
+    "manOfTheMatch": "内马尔",
+    "attendance": 96290
+  },
+  {
+    "match": {
+      "id": "classic-03",
+      "competition": {"name":"欧冠决赛","nameEn":"UCL Final","logo":"/images/logos/ucl.png","round":"决赛"},
+      "homeTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "awayTeam": {"name":"桑普多利亚","shortName":"SAM","logo":""},
+      "date":"1992-05-20","time":"20:15","timezone":"CET","venue":"温布利球场, 伦敦",
+      "status":"completed",
+      "score":{"home":1,"away":0,"halftime":{"home":0,"away":0}},
+      "scorers":[
+        {"minute":112,"player":"罗纳德·科曼","team":"home","type":"goal"}
+      ]
+    },
+    "narrative": "1992年5月20日，温布利球场。这是巴塞罗那历史上最伟大的夜晚之一——俱乐部首次赢得欧洲冠军杯。克鲁伊夫的'梦之队'在决赛中对阵意甲劲旅桑普多利亚。90分钟内双方互交白卷，比赛进入加时。第112分钟，巴萨获得禁区前沿任意球。斯托伊奇科夫一拨，罗纳德·科曼一记势大力沉的射门洞穿帕柳卡的十指关！巴萨终于站上了欧洲之巅。",
+    "keyMoment": "加时赛第112分钟，科曼的任意球重炮轰门，巴萨历史上第一座欧冠奖杯！",
+    "manOfTheMatch": "罗纳德·科曼",
+    "attendance": 70827
+  },
+  {
+    "match": {
+      "id": "classic-04",
+      "competition": {"name":"西甲联赛","nameEn":"La Liga","logo":"/images/logos/laliga.png","round":"第 13 轮"},
+      "homeTeam": {"name":"皇家马德里","shortName":"RMA","logo":""},
+      "awayTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "date":"2010-11-29","time":"21:00","timezone":"CET","venue":"伯纳乌球场, 马德里",
+      "status":"completed",
+      "score":{"home":0,"away":5,"halftime":{"home":0,"away":2}},
+      "scorers":[
+        {"minute":10,"player":"哈维","team":"away","type":"goal"},
+        {"minute":18,"player":"佩德罗","team":"away","type":"goal"},
+        {"minute":55,"player":"比利亚","team":"away","type":"goal"},
+        {"minute":58,"player":"比利亚","team":"away","type":"goal"},
+        {"minute":90,"player":"赫弗伦","team":"away","type":"goal"}
+      ]
+    },
+    "narrative": "这是国家德比历史上最具压倒性的胜利之一。瓜迪奥拉的巴萨在伯纳乌以5-0血洗穆里尼奥的皇马。皮克的'五指山'手势成为了永恒的经典。这场比赛不仅展示了巴萨梦三足球的巅峰水平，也成为西班牙国家队2010年世界杯冠军风格的完美体现——哈维和伊涅斯塔的中场控制达到了艺术的境界。",
+    "keyMoment": "比利亚第55和第58分钟连入两球，将皇马彻底打垮。皮克随后伸出五根手指。",
+    "manOfTheMatch": "哈维",
+    "attendance": 80120
+  },
+  {
+    "match": {
+      "id": "classic-05",
+      "competition": {"name":"西甲联赛","nameEn":"La Liga","logo":"/images/logos/laliga.png","round":"第 26 轮"},
+      "homeTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "awayTeam": {"name":"皇家马德里","shortName":"RMA","logo":""},
+      "date":"2007-03-10","time":"22:00","timezone":"CET","venue":"诺坎普球场, 巴塞罗那",
+      "status":"completed",
+      "score":{"home":3,"away":3,"halftime":{"home":2,"away":2}},
+      "scorers":[
+        {"minute":5,"player":"范尼斯特鲁伊","team":"away","type":"goal"},
+        {"minute":11,"player":"梅西","team":"home","type":"goal"},
+        {"minute":13,"player":"范尼斯特鲁伊","team":"away","type":"penaltyGoal"},
+        {"minute":28,"player":"梅西","team":"home","type":"goal"},
+        {"minute":45,"player":"拉莫斯","team":"away","type":"goal"},
+        {"minute":91,"player":"梅西","team":"home","type":"goal"}
+      ]
+    },
+    "narrative": "19岁的梅西在这场国家德比中横空出世。在球队三次落后的情况下，年轻的梅西三次将比分扳平，完成了他在国家德比中的首个帽子戏法。最后一球是在第91分钟——他用左脚怒射将球送入死角。从这场比赛开始，世界知道了这个阿根廷少年将成为足球的主人。",
+    "keyMoment": "第91分钟，19岁的梅西完成帽子戏法，单枪匹马拯救巴萨！",
+    "manOfTheMatch": "梅西",
+    "attendance": 97500
+  },
+  {
+    "match": {
+      "id": "classic-06",
+      "competition": {"name":"欧冠半决赛次回合","nameEn":"UCL Semi-Final","logo":"/images/logos/ucl.png","round":"半决赛次回合"},
+      "homeTeam": {"name":"巴塞罗那","shortName":"FCB","logo":"/images/logos/barca-crest.png"},
+      "awayTeam": {"name":"利物浦","shortName":"LIV","logo":""},
+      "date":"2019-05-07","time":"21:00","timezone":"CET","venue":"安菲尔德球场, 利物浦",
+      "status":"completed",
+      "score":{"home":4,"away":0,"halftime":{"home":1,"away":0}},
+      "scorers":[
+        {"minute":7,"player":"奥里吉","team":"home","type":"goal"},
+        {"minute":54,"player":"维纳尔杜姆","team":"home","type":"goal"},
+        {"minute":56,"player":"维纳尔杜姆","team":"home","type":"goal"},
+        {"minute":79,"player":"奥里吉","team":"home","type":"goal"}
+      ]
+    },
+    "narrative": "首回合巴萨在诺坎普3-0大胜利物浦，几乎锁定了决赛名额。但在安菲尔德，奇迹发生了——不过这一次巴萨是受害者。在缺少萨拉赫和菲尔米诺的情况下，利物浦用令人窒息的压迫和斗志完成了4-0的逆转。这场比赛也成为欧冠历史上最大的逆转之一，对巴萨来说是刻骨铭心的惨痛回忆，也提醒着人们：足球永远充满变数。",
+    "keyMoment": "第79分钟，阿诺德的快发角球让奥里吉打入第4球，安菲尔德陷入疯狂。",
+    "manOfTheMatch": "奥里吉",
+    "attendance": 55212
+  }
+]

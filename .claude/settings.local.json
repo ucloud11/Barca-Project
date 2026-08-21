@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(echo \"npm: $\\(npm -v 2>/dev/null\\)\")",
+      "Bash(mkdir -p apps/web apps/server packages/shared)",
+      "Bash(mv src *)",
+      "Bash(mv public *)",
+      "Bash(mv index.html apps/web/index.html)",
+      "Bash(mv vite.config.ts apps/web/vite.config.ts)",
+      "Bash(npm install *)",
+      "Bash(cd \"d:/Claude code/claude project1\" && echo \"=== npm version ===\" && npm -v && echo \"=== tail of debug log ===\" && tail -40 \"C:/Users/胡佳/AppData/Local/npm-cache/_logs/2026-08-20T13_50_58_924Z-debug-0.log\")",
+      "Read(//c/Users/胡佳/AppData/Local/npm-cache/_logs/**)",
+      "Bash(npm approve-scripts *)",
+      "Bash(node -e \"const D=require\\('better-sqlite3'\\); const db=new D\\(':memory:'\\); console.log\\('OK sqlite', db.prepare\\('SELECT sqlite_version\\(\\) v'\\).get\\(\\).v\\)\")",
+      "Bash(node -e \"const e=require\\('esbuild'\\); e.transform\\('const x=1',{loader:'js'}\\).then\\(r=>console.log\\('esbuild OK', r.code.trim\\(\\)\\)\\)\")",
+      "Bash(npm run *)",
+      "Bash(cd \"C:/Users/胡佳/.claude/projects/d--Claude-code-claude-project1/memory\" && ls -la 2>/dev/null && echo \"--- MEMORY.md ---\" && cat MEMORY.md 2>/dev/null || echo \"\\(no MEMORY.md yet\\)\")",
+      "Read(//c/Users/胡佳/.claude/projects/d--Claude-code-claude-project1/memory/**)"
+    ]
+  }
+}
