@@ -1,17 +1,29 @@
+import { useMemo } from 'react';
 import { useCountdown } from '../../hooks/useCountdown';
 import { formatMatchDate } from '../../utils/formatDate';
+import { useFixtures } from '../../api/hooks';
+import Loading from '../common/Loading';
+import EmptyState from '../common/EmptyState';
 import type { Match } from '../../types';
-import fixtures from '../../data/fixtures.json';
-
-const fixturesData = fixtures as unknown as Match[];
-
-const nextMatch = fixturesData.find((m) => m.status === 'scheduled');
 
 export default function UpcomingMatchCard() {
+  const { data: fixturesData, isLoading, error } = useFixtures();
+
+  // 在组件内部计算下一场比赛
+  const nextMatch = useMemo(() => {
+    if (!fixturesData) return null;
+    return fixturesData.find((m: Match) => m.status === 'scheduled') || null;
+  }, [fixturesData]);
+
   const countdown = useCountdown(
     nextMatch?.date ?? '',
     nextMatch?.time ?? ''
   );
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !fixturesData) {
+    return <EmptyState icon="📅" title="加载失败" description="无法加载赛程数据" />;
+  }
 
   if (!nextMatch) {
     return (

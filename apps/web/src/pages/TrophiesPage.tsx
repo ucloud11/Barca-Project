@@ -1,12 +1,14 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import trophiesData from '../data/trophies.json';
-import type { Trophy, Competition } from '../types';
+import { useTrophies } from '../api/hooks';
+import type { Competition } from '../types';
 import TrophyCabinet from '../components/trophies/TrophyCabinet';
 import Tabs from '../components/common/Tabs';
 import Breadcrumb from '../components/common/Breadcrumb';
 import StatItem from '../components/common/StatItem';
+import Loading from '../components/common/Loading';
+import EmptyState from '../components/common/EmptyState';
 
 const FILTER_TABS = [
   { key: 'all', label: '全部' },
@@ -29,7 +31,10 @@ export default function TrophiesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCat = searchParams.get('cat') || 'all';
 
-  const trophies = trophiesData as Trophy[];
+  const { data: trophiesData, isLoading, error } = useTrophies();
+
+  // 在组件内部计算
+  const trophies = trophiesData ?? [];
 
   const handleTabChange = (key: string) => {
     const newParams = new URLSearchParams(searchParams);
@@ -68,6 +73,11 @@ export default function TrophiesPage() {
       return { ...tab, count };
     });
   }, [trophies]);
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !trophiesData) {
+    return <EmptyState icon="🏆" title="加载失败" description="无法加载奖杯数据" />;
+  }
 
   return (
     <>

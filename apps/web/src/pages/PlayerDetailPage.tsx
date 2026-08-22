@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Breadcrumb from '../components/common/Breadcrumb';
@@ -9,32 +8,18 @@ import Loading from '../components/common/Loading';
 import PlayerDetailSheet from '../components/squad/PlayerDetailSheet';
 import PlayerRadarChart from '../components/squad/PlayerRadarChart';
 import PlayerCareerTable from '../components/squad/PlayerCareerTable';
-import players from '../data/players.json';
-import playerStats from '../data/player-stats.json';
-import careerData from '../data/career.json';
-import type { Player, PlayerSeasonStats, CareerEntry } from '../types';
+import { usePlayer } from '../api/hooks';
 
 export default function PlayerDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const { data, isLoading, error } = usePlayer(id);
 
-  const allPlayers = players as Player[];
-  const allStats = playerStats as PlayerSeasonStats[];
-  const allCareers = careerData as Record<string, CareerEntry[]>;
+  // 从 data 中解构出 player, stats, career
+  const player = data;
+  const stats = data?.stats;
+  const career = data?.career ?? [];
 
-  const player = useMemo(() => {
-    if (!id) return undefined;
-    return allPlayers.find((p) => p.id === id);
-  }, [id, allPlayers]);
-
-  const stats = useMemo(() => {
-    if (!id) return undefined;
-    return allStats.filter((s) => s.playerId === id);
-  }, [id, allStats]);
-
-  const career = useMemo(() => {
-    if (!id) return [];
-    return allCareers[id] ?? [];
-  }, [id, allCareers]);
+  if (isLoading) return <Loading type="skeleton" />;
 
   if (!id) {
     return (
@@ -42,7 +27,7 @@ export default function PlayerDetailPage() {
     );
   }
 
-  if (!player) {
+  if (error || !player) {
     return (
       <>
         <Helmet>

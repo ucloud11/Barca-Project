@@ -1,16 +1,15 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import playerStats from '../data/player-stats.json';
-import players from '../data/players.json';
+import { useStats } from '../api/hooks';
 import Tabs from '../components/common/Tabs';
 import StatTable, { type Column } from '../components/stats/StatTable';
 import TopScorerChart from '../components/stats/TopScorerChart';
-import type { PlayerSeasonStats, Player } from '../types';
+import Loading from '../components/common/Loading';
+import EmptyState from '../components/common/EmptyState';
+import Breadcrumb from '../components/common/Breadcrumb';
 
-const statsData = playerStats as PlayerSeasonStats[];
-const playersData = players as Player[];
-
+// 类型定义
 interface StatRow {
   playerId: string;
   name: string;
@@ -19,28 +18,13 @@ interface StatRow {
   appearances: number;
 }
 
-// Join stats with player names
-function buildStatRows(): StatRow[] {
-  return statsData.map((stat) => {
-    const player = playersData.find((p) => p.id === stat.playerId);
-    return {
-      playerId: stat.playerId,
-      name: player?.name || stat.playerId,
-      goals: stat.goals,
-      assists: stat.assists,
-      appearances: stat.appearances,
-    };
-  });
-}
-
-const statRows = buildStatRows();
-
 const tabs = [
   { key: 'goals', label: '射手榜' },
   { key: 'assists', label: '助攻榜' },
   { key: 'appearances', label: '出场榜' },
 ];
 
+// 球员名称链接组件
 function PlayerNameLink({ playerId, name }: { playerId: string; name: string }) {
   return (
     <Link
@@ -52,6 +36,7 @@ function PlayerNameLink({ playerId, name }: { playerId: string; name: string }) 
   );
 }
 
+// 列配置
 const baseColumns: Column<StatRow>[] = [
   {
     key: 'name',
@@ -83,7 +68,21 @@ const appearancesColumns: Column<StatRow>[] = [
 
 export default function StatsPage() {
   const [activeTab, setActiveTab] = useState('goals');
+  const { data: statsWithNames, isLoading, error } = useStats();
 
+  // 构建 statRows
+  const statRows = useMemo<StatRow[]>(() => {
+    if (!statsWithNames) return [];
+    return statsWithNames.map((stat) => ({
+      playerId: stat.playerId,
+      name: stat.playerName,
+      goals: stat.goals,
+      assists: stat.assists,
+      appearances: stat.appearances,
+    }));
+  }, [statsWithNames]);
+
+  // 排序数据
   const sortedData = useMemo(() => {
     const sorted = [...statRows];
     switch (activeTab) {
@@ -98,8 +97,9 @@ export default function StatsPage() {
         break;
     }
     return sorted;
-  }, [activeTab]);
+  }, [activeTab, statRows]);
 
+  // 列配置
   const columns = (() => {
     switch (activeTab) {
       case 'goals':
@@ -113,6 +113,7 @@ export default function StatsPage() {
     }
   })();
 
+  // 图表数据
   const chartData = useMemo(
     () =>
       [...sortedData]
@@ -121,15 +122,29 @@ export default function StatsPage() {
     [sortedData]
   );
 
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !statsWithNames) {
+    return <EmptyState icon="📊" title="加载失败" description="无法加载统计数据" />;
+  }
+
   return (
     <>
       <Helmet>
         <title>球员数据统计 - FC Barcelona</title>
       </Helmet>
-      <div>
+
+      <div className="max-w-5xl mx-auto">
+        {/* Breadcrumb */}
+        <Breadcrumb
+          items={[
+            { label: '首页', path: '/' },
+            { label: '数据统计' },
+          ]}
+        />
+
         {/* Page header */}
         <div className="mb-6">
-          <h1 className="font-heading font-extrabold text-2xl text-barca-blue mb-2">
+          <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-barca-blue mb-2">
             球员数据统计
           </h1>
           <p className="text-gray-500 text-sm">
@@ -137,7 +152,7 @@ export default function StatsPage() {
           </p>
         </div>
 
-        {/* Tabs */}
+        {/* Tabs + Table */}
         <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
           <div className="px-4 pt-4">
             <Tabs tabs={tabs} activeKey={activeTab} onChange={setActiveTab} />
@@ -152,7 +167,7 @@ export default function StatsPage() {
         </div>
 
         {/* Top scorer chart - only on goals tab */}
-        {activeTab === 'goals' && (
+        {activeTab === 'goals' && chartData.length > 0 && (
           <TopScorerChart data={chartData} title="射手榜 Top 10" />
         )}
       </div>

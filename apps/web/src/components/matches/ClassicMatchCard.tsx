@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom';
-import type { ClassicMatch } from '../../types';
 import { formatMatchDate } from '../../utils/formatDate';
+import type { ClassicMatchRow } from '../../api/hooks';
 
 interface ClassicMatchCardProps {
-  match: ClassicMatch;
+  match: ClassicMatchRow;
 }
 
 export default function ClassicMatchCard({ match }: ClassicMatchCardProps) {
-  const { match: m } = match;
 
   return (
     <Link
-      to={`/classic-matches/${m.id}`}
+      to={`/classic-matches/${match.id}`}
       className="block relative h-64 rounded-xl overflow-hidden group cursor-pointer no-underline"
     >
       {/* Background gradient simulating a big image with deep blue overlay */}
@@ -28,7 +27,7 @@ export default function ClassicMatchCard({ match }: ClassicMatchCardProps) {
       {/* Decorative team logo watermarks */}
       <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
         <img
-          src={m.homeTeam.logo}
+          src={match.homeTeam.logo}
           alt=""
           className="w-40 h-40 object-contain"
         />
@@ -41,30 +40,30 @@ export default function ClassicMatchCard({ match }: ClassicMatchCardProps) {
       <div className="absolute inset-0 p-5 flex flex-col justify-end text-white">
         {/* Competition and round */}
         <span className="text-xs text-barca-gold font-medium mb-1 tracking-wide uppercase">
-          {m.competition.name} · {m.competition.round}
+          {match.competition.name} · {match.competition.round}
         </span>
 
         {/* Teams and score */}
         <div className="flex items-center gap-3 mb-2">
           <div className="flex items-center gap-2 min-w-0">
             <img
-              src={m.homeTeam.logo}
-              alt={m.homeTeam.name}
+              src={match.homeTeam.logo}
+              alt={match.homeTeam.name}
               className="w-7 h-7 object-contain flex-shrink-0"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}
             />
-            <span className="text-sm font-bold truncate">{m.homeTeam.shortName}</span>
+            <span className="text-sm font-bold truncate">{match.homeTeam.shortName}</span>
           </div>
           <span className="text-3xl font-heading font-extrabold tabular-nums flex-shrink-0">
-            {m.score.home} - {m.score.away}
+            {match.score.home} - {match.score.away}
           </span>
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-bold truncate">{m.awayTeam.shortName}</span>
+            <span className="text-sm font-bold truncate">{match.awayTeam.shortName}</span>
             <img
-              src={m.awayTeam.logo}
-              alt={m.awayTeam.name}
+              src={match.awayTeam.logo}
+              alt={match.awayTeam.name}
               className="w-7 h-7 object-contain flex-shrink-0"
               onError={(e) => {
                 (e.target as HTMLImageElement).style.display = 'none';
@@ -74,7 +73,7 @@ export default function ClassicMatchCard({ match }: ClassicMatchCardProps) {
         </div>
 
         {/* Date */}
-        <p className="text-sm text-gray-300">{formatMatchDate(m.date)}</p>
+        <p className="text-sm text-gray-300">{formatMatchDate(match.date)}</p>
 
         {/* Description */}
         <p className="text-xs text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">

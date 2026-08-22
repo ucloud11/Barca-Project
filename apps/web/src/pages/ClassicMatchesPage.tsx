@@ -1,11 +1,17 @@
 import { Helmet } from 'react-helmet-async';
-import classicMatches from '../data/classic-matches.json';
+import { useClassicMatches } from '../api/hooks';
 import ClassicMatchCard from '../components/matches/ClassicMatchCard';
-import type { ClassicMatch } from '../types';
-
-const matches = classicMatches as ClassicMatch[];
+import Loading from '../components/common/Loading';
+import EmptyState from '../components/common/EmptyState';
 
 export default function ClassicMatchesPage() {
+  const { data: matches, isLoading, error } = useClassicMatches();
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !matches) {
+    return <EmptyState icon="⚽" title="加载失败" description="无法加载经典比赛数据" />;
+  }
+
   return (
     <>
       <Helmet>
@@ -25,7 +31,7 @@ export default function ClassicMatchesPage() {
         {/* Matches grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {matches.map((item) => (
-            <ClassicMatchCard key={item.match.id} match={item} />
+            <ClassicMatchCard key={item.id} match={item} />
           ))}
         </div>
 

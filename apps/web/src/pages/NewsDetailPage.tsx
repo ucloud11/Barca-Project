@@ -2,15 +2,14 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { format } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
-import news from '../data/news.json';
+import { useNewsItem } from '../api/hooks';
 import Badge from '../components/common/Badge';
 import RelatedNews from '../components/news/RelatedNews';
 import EmptyState from '../components/common/EmptyState';
 import Breadcrumb from '../components/common/Breadcrumb';
+import Loading from '../components/common/Loading';
 import { NEWS_CATEGORY_LABELS } from '../utils/constants';
-import type { NewsItem } from '../types';
-
-const newsData = news as NewsItem[];
+import { useNews } from '../api/hooks';  // 用于 RelatedNews
 
 const categoryVariantMap: Record<string, 'red' | 'blue' | 'gold' | 'gray'> = {
   'match-report': 'red',
@@ -23,9 +22,12 @@ const categoryVariantMap: Record<string, 'red' | 'blue' | 'gold' | 'gray'> = {
 
 export default function NewsDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const item = newsData.find((n) => n.id === id);
+  const { data: item, isLoading, error } = useNewsItem(id);
+  const { data: allNews } = useNews();  // 用于相关新闻
 
-  if (!item) {
+  if (isLoading) return <Loading type="skeleton" />;
+
+  if (error || !item) {
     return (
       <>
         <Helmet>
@@ -102,7 +104,7 @@ export default function NewsDetailPage() {
           </div>
 
           {/* Tags */}
-          {item.tags.length > 0 && (
+          {item.tags && item.tags.length > 0 && (
             <div className="flex items-center gap-1.5 flex-wrap">
               {item.tags.map((tag) => (
                 <span
@@ -139,7 +141,7 @@ export default function NewsDetailPage() {
         </div>
 
         {/* Related news */}
-        <RelatedNews currentId={item.id} newsList={newsData} />
+        {allNews && <RelatedNews currentId={item.id} newsList={allNews} />}
       </div>
     </>
   );

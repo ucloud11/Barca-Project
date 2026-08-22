@@ -1,17 +1,18 @@
 import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import news from '../data/news.json';
+import { useNews } from '../api/hooks';
 import NewsFilter from '../components/news/NewsFilter';
 import NewsCard from '../components/news/NewsCard';
 import EmptyState from '../components/common/EmptyState';
-import type { NewsItem } from '../types';
-
-const newsData = news as NewsItem[];
+import Loading from '../components/common/Loading';
 
 export default function NewsPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const { data: newsData, isLoading, error } = useNews();
 
+  // 在组件内部计算筛选后的新闻
   const filteredNews = useMemo(() => {
+    if (!newsData) return [];
     let result = newsData;
     if (activeCategory !== 'all') {
       result = result.filter((item) => item.category === activeCategory);
@@ -20,7 +21,12 @@ export default function NewsPage() {
     return [...result].sort(
       (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
     );
-  }, [activeCategory]);
+  }, [activeCategory, newsData]);
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !newsData) {
+    return <EmptyState icon="📰" title="加载失败" description="无法加载新闻数据" />;
+  }
 
   return (
     <>

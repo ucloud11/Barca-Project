@@ -1,10 +1,12 @@
 import { useMemo, useState, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
-import historyEventsData from '../data/history-events.json';
+import { useHistory } from '../api/hooks';
 import type { HistoryEvent, Era } from '../types';
 import EraLabel from '../components/history/EraLabel';
 import Timeline from '../components/history/Timeline';
 import Breadcrumb from '../components/common/Breadcrumb';
+import Loading from '../components/common/Loading';
+import EmptyState from '../components/common/EmptyState';
 import { ERA_LABELS } from '../utils/constants';
 
 export default function HistoryPage() {
@@ -12,7 +14,10 @@ export default function HistoryPage() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const eraSectionRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
-  const events = historyEventsData as HistoryEvent[];
+  const { data: eventsData, isLoading, error } = useHistory();
+
+  // 在组件内部计算
+  const events = eventsData ?? [];
 
   // Sort by year ascending
   const sortedEvents = useMemo(() => {
@@ -59,6 +64,11 @@ export default function HistoryPage() {
       eraSectionRefs.current.delete(era);
     }
   }, []);
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !eventsData) {
+    return <EmptyState icon="📜" title="加载失败" description="无法加载历史数据" />;
+  }
 
   return (
     <>

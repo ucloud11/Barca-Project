@@ -1,10 +1,12 @@
 import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import fixturesData from '../data/fixtures.json';
-import type { Match } from '../types';
+import { useFixtures } from '../api/hooks';
 import MatchCard from '../components/fixtures/MatchCard';
 import SeasonSelector from '../components/fixtures/SeasonSelector';
 import Breadcrumb from '../components/common/Breadcrumb';
+import Loading from '../components/common/Loading';
+import EmptyState from '../components/common/EmptyState';
+import type { Match } from '../types';
 
 const MONTH_NAMES = [
   '一月', '二月', '三月', '四月', '五月', '六月',
@@ -25,11 +27,10 @@ function groupByMonth(matches: Match[]): Map<string, Match[]> {
 }
 
 export default function FixturesPage() {
-  // SeasonSelector uses useSearchParams internally for season filtering
+  const { data: fixturesData, isLoading, error } = useFixtures();
 
-  // Filter matches by season (simplified: just use all fixtures for now)
-  // In production, you'd filter by the actual season from the data
-  const matches = fixturesData as Match[];
+  // 在组件内部计算
+  const matches = fixturesData ?? [];
 
   // Sort by date descending (newest first)
   const sortedMatches = useMemo(() => {
@@ -43,6 +44,11 @@ export default function FixturesPage() {
   const monthKeys = useMemo(() => {
     return [...groupedMatches.keys()].sort((a, b) => b.localeCompare(a));
   }, [groupedMatches]);
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !fixturesData) {
+    return <EmptyState icon="📅" title="加载失败" description="无法加载赛程数据" />;
+  }
 
   return (
     <>

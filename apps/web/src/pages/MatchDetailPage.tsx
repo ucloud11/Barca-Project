@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { format } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
-import classicMatches from '../data/classic-matches.json';
+import { useClassicMatch } from '../api/hooks';
 import MatchScoreboard from '../components/matches/MatchScoreboard';
 import MatchTimeline from '../components/matches/MatchTimeline';
 import MatchLineup from '../components/matches/MatchLineup';
@@ -10,15 +10,14 @@ import MatchStatBar from '../components/matches/MatchStatBar';
 import EmptyState from '../components/common/EmptyState';
 import StatItem from '../components/common/StatItem';
 import Breadcrumb from '../components/common/Breadcrumb';
-import type { ClassicMatch } from '../types';
-
-const matches = classicMatches as ClassicMatch[];
+import Loading from '../components/common/Loading';
 
 export default function MatchDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const matchData = matches.find((m) => m.match.id === id);
+  const { data: matchData, isLoading, error } = useClassicMatch(id);
 
-  if (!matchData) {
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !matchData) {
     return (
       <>
         <Helmet>
@@ -33,7 +32,8 @@ export default function MatchDetailPage() {
     );
   }
 
-  const { match: m } = matchData;
+  // ✅ 数据已扁平化，直接使用 matchData
+  const m = matchData;
   const stats = m.stats;
 
   const matchDate = new Date(m.date);
@@ -66,8 +66,8 @@ export default function MatchDetailPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatItem label="日期" value={formattedDate} color="dark" size="sm" />
             <StatItem label="球场" value={m.venue} color="dark" size="sm" />
-            <StatItem label="观众" value={matchData.attendance.toLocaleString()} color="dark" size="sm" />
-            <StatItem label="最佳球员" value={matchData.manOfTheMatch} color="gold" size="sm" />
+            <StatItem label="观众" value={m.attendance?.toLocaleString() ?? '-'} color="dark" size="sm" />
+            <StatItem label="最佳球员" value={m.manOfTheMatch ?? '-'} color="gold" size="sm" />
           </div>
         </div>
 
@@ -75,16 +75,16 @@ export default function MatchDetailPage() {
         <div className="bg-white rounded-lg border border-gray-200 p-5">
           <h3 className="font-heading font-bold text-lg text-gray-900 mb-3">关键时刻</h3>
           <p className="text-barca-red font-medium text-sm mb-4 leading-relaxed">
-            {matchData.keyMoment}
+            {m.keyMoment}
           </p>
           <h3 className="font-heading font-bold text-lg text-gray-900 mb-3">比赛回顾</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">{matchData.narrative}</p>
+          <p className="text-gray-600 text-sm leading-relaxed">{m.narrative}</p>
         </div>
 
         {/* Timeline and lineup side by side */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Timeline */}
-          {m.scorers.length > 0 && (
+          {m.scorers && m.scorers.length > 0 && (
             <div className="bg-white rounded-lg border border-gray-200 p-5">
               <MatchTimeline events={m.scorers} />
             </div>

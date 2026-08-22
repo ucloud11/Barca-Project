@@ -1,14 +1,13 @@
+import { useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/free-mode';
 import Badge from '../common/Badge';
 import { formatPublishDate } from '../../utils/formatDate';
-import type { NewsItem } from '../../types';
-import news from '../../data/news.json';
-
-const newsData = news as unknown as NewsItem[];
-const latestNews = newsData.slice(0, 5);
+import { useNews } from '../../api/hooks';
+import Loading from '../common/Loading';
+import EmptyState from '../common/EmptyState';
 
 const categoryLabels: Record<string, string> = {
   'match-report': '战报',
@@ -29,6 +28,30 @@ const categoryVariants: Record<string, 'blue' | 'red' | 'gold' | 'gray' | 'green
 };
 
 export default function LatestNewsCarousel() {
+  const { data: newsData, isLoading, error } = useNews();
+
+  // 在组件内部计算最新新闻
+  const latestNews = useMemo(() => {
+    if (!newsData) return [];
+    return newsData.slice(0, 5);
+  }, [newsData]);
+
+  if (isLoading) return <Loading type="skeleton" />;
+  if (error || !newsData) {
+    return <EmptyState icon="📰" title="加载失败" description="无法加载新闻数据" />;
+  }
+
+  if (latestNews.length === 0) {
+    return (
+      <section className="mb-6">
+        <h2 className="font-heading font-bold text-xl text-barca-blue mb-4">
+          最新新闻
+        </h2>
+        <EmptyState icon="📭" title="暂无新闻" />
+      </section>
+    );
+  }
+
   return (
     <section className="mb-6">
       <h2 className="font-heading font-bold text-xl text-barca-blue mb-4">
@@ -82,7 +105,7 @@ export default function LatestNewsCarousel() {
                   {item.summary}
                 </p>
 
-                {item.tags.length > 0 && (
+                {item.tags && item.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-3">
                     {item.tags.slice(0, 3).map((tag) => (
                       <span

@@ -1,12 +1,10 @@
+import { useMemo } from 'react';
+import { usePlayers } from '../../api/hooks';
+import Loading from '../../components/common/Loading';
+import EmptyState from '../../components/common/EmptyState';
 import type { Player } from '../../types';
-import players from '../../data/players.json';
-
-const playersData = players as unknown as Player[];
 
 const topPlayerIds = ['yamal', 'lewandowski', 'pedri', 'gavi', 'raphinha'];
-const topPlayers = topPlayerIds
-  .map((id) => playersData.find((p) => p.id === id))
-  .filter((p): p is Player => p !== undefined);
 
 const positionLabels: Record<string, string> = {
   GK: '门将',
@@ -16,6 +14,36 @@ const positionLabels: Record<string, string> = {
 };
 
 export default function TopPlayersRow() {
+  const { data: allPlayers, isLoading, error } = usePlayers();
+
+  // 在组件内部计算 topPlayers
+  const topPlayers = useMemo(() => {
+    if (!allPlayers) return [];
+    return topPlayerIds
+      .map((id) => allPlayers.find((p) => p.id === id))
+      .filter((p): p is Player => p !== undefined);
+  }, [allPlayers]);
+
+  // 加载状态
+  if (isLoading) return <Loading type="skeleton" />;
+
+  // 错误状态
+  if (error || !allPlayers) {
+    return <EmptyState icon="⚠️" title="加载失败" description="无法加载核心球员数据" />;
+  }
+
+  // 没有核心球员数据
+  if (topPlayers.length === 0) {
+    return (
+      <section className="mb-6">
+        <h2 className="font-heading font-bold text-xl text-barca-blue mb-4">
+          核心球员
+        </h2>
+        <EmptyState icon="👤" title="暂无核心球员数据" />
+      </section>
+    );
+  }
+
   return (
     <section className="mb-6">
       <h2 className="font-heading font-bold text-xl text-barca-blue mb-4">
