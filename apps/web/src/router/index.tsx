@@ -1,92 +1,68 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { lazy, Suspense } from 'react';
+import { createBrowserRouter } from 'react-router-dom';
 import Layout from '../components/layout/Layout';
+import HomePage from '../pages/HomePage';
+import SquadPage from '../pages/SquadPage';
+import PlayerDetailPage from '../pages/PlayerDetailPage';
+import NewsPage from '../pages/NewsPage';
+import NewsDetailPage from '../pages/NewsDetailPage';
+import FixturesPage from '../pages/FixturesPage';
+import ClassicMatchesPage from '../pages/ClassicMatchesPage';
+import MatchDetailPage from '../pages/MatchDetailPage';
+import StatsPage from '../pages/StatsPage';
+import HistoryPage from '../pages/HistoryPage';
+import TrophiesPage from '../pages/TrophiesPage';
 
-// Lazy load all pages for code splitting
-const HomePage = lazy(() => import('../pages/HomePage'));
-const HistoryPage = lazy(() => import('../pages/HistoryPage'));
-const TrophiesPage = lazy(() => import('../pages/TrophiesPage'));
-const SquadPage = lazy(() => import('../pages/SquadPage'));
-const PlayerDetailPage = lazy(() => import('../pages/PlayerDetailPage'));
-const FixturesPage = lazy(() => import('../pages/FixturesPage'));
-const ClassicMatchesPage = lazy(() => import('../pages/ClassicMatchesPage'));
-const MatchDetailPage = lazy(() => import('../pages/MatchDetailPage'));
-const NewsPage = lazy(() => import('../pages/NewsPage'));
-const NewsDetailPage = lazy(() => import('../pages/NewsDetailPage'));
-const StatsPage = lazy(() => import('../pages/StatsPage'));
-const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
+// Admin
+import AdminLayout from '../admin/components/AdminLayout';
+import AdminLogin from '../admin/pages/AdminLogin';
+import AdminDashboard from '../admin/pages/AdminDashboard';
+import AdminPlayers from '../admin/pages/AdminPlayers';
+import AdminNews from '../admin/pages/AdminNews';
+import AdminTrophies from '../admin/pages/AdminTrophies';
+import AdminMatches from '../admin/pages/AdminMatches';
+import { RequireAuth } from '../admin/components/RequireAuth';
+import AdminPlayerDetail from '../admin/pages/AdminPlayerDetail';
 
-function PageLoading() {
-  return (
-    <div className="flex items-center justify-center py-20">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 border-3 border-barca-blue border-t-transparent rounded-full animate-spin"></div>
-        <span className="text-gray-400 text-sm">加载中...</span>
-      </div>
-    </div>
-  );
-}
-
-function SuspenseWrapper({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
-}
 
 export const router = createBrowserRouter([
+  // 前台页面
   {
     path: '/',
     element: <Layout />,
     children: [
+      { index: true, element: <HomePage /> },
+      { path: 'squad', element: <SquadPage /> },
+      { path: 'squad/:id', element: <PlayerDetailPage /> },
+      { path: 'news', element: <NewsPage /> },
+      { path: 'news/:id', element: <NewsDetailPage /> },
+      { path: 'fixtures', element: <FixturesPage /> },
+      { path: 'classic-matches', element: <ClassicMatchesPage /> },
+      { path: 'classic-matches/:id', element: <MatchDetailPage /> },
+      { path: 'stats', element: <StatsPage /> },
+      { path: 'history', element: <HistoryPage /> },
+      { path: 'trophies', element: <TrophiesPage /> },
+    ],
+  },
+  // 管理员登录（独立路由）
+  {
+    path: '/admin/login',
+    element: <AdminLogin />,
+  },
+  // 管理后台（需要登录）
+  {
+    path: '/admin',
+    element: <RequireAuth />,
+    children: [
       {
-        index: true,
-        element: <SuspenseWrapper><HomePage /></SuspenseWrapper>,
-      },
-      {
-        path: 'history',
-        element: <SuspenseWrapper><HistoryPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'trophies',
-        element: <SuspenseWrapper><TrophiesPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'squad',
-        element: <SuspenseWrapper><SquadPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'squad/:id',
-        element: <SuspenseWrapper><PlayerDetailPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'fixtures',
-        element: <SuspenseWrapper><FixturesPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'classic-matches',
-        element: <SuspenseWrapper><ClassicMatchesPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'classic-matches/:id',
-        element: <SuspenseWrapper><MatchDetailPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'news',
-        element: <SuspenseWrapper><NewsPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'news/:id',
-        element: <SuspenseWrapper><NewsDetailPage /></SuspenseWrapper>,
-      },
-      {
-        path: 'stats',
-        element: <SuspenseWrapper><StatsPage /></SuspenseWrapper>,
-      },
-      {
-        path: '404',
-        element: <SuspenseWrapper><NotFoundPage /></SuspenseWrapper>,
-      },
-      {
-        path: '*',
-        element: <Navigate to="/404" replace />,
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminDashboard /> },
+          { path: 'players', element: <AdminPlayers /> },
+          { path: 'news', element: <AdminNews /> },
+          { path: 'trophies', element: <AdminTrophies /> },
+          { path: 'matches', element: <AdminMatches /> },
+          { path: 'players/:id', element: <AdminPlayerDetail /> },
+        ],
       },
     ],
   },

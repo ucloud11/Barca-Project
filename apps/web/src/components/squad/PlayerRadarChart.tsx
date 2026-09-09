@@ -9,7 +9,7 @@ import {
 import type { PlayerAbility } from '../../types';
 
 const ABILITY_LABELS: Record<keyof PlayerAbility, string> = {
-  pace: '速度',
+  speed: '速度',
   shooting: '射门',
   passing: '传球',
   dribbling: '盘带',

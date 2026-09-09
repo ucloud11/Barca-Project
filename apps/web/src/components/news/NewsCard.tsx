@@ -55,7 +55,7 @@ export default function NewsCard({ news }: NewsCardProps) {
         <div className="flex items-center gap-2 text-xs text-gray-400 mt-2 flex-wrap">
           <span className="font-medium text-gray-500">{formatPublishDate(news.publishDate)}</span>
           <span className="text-gray-300">|</span>
-          {news.tags.slice(0, 3).map((tag) => (
+          {news.tags && news.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
               className="inline-block bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded text-[11px]"

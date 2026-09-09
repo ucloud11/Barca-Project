@@ -1,9 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { sql } from 'drizzle-orm';
+import { sql, eq } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
-import { db } from '../db';
+import { db} from '../db';
 import {
   players, playerStats, careerEntries, matches, news, historyEvents, trophies, admins,
 } from '../db/schema';
@@ -59,13 +59,27 @@ db.insert(historyEvents).values(readJson<any[]>('history-events.json')).run();
 db.insert(trophies).values(readJson<any[]>('trophies.json')).run();
 
 // 9. 管理员
+// 在 seed 脚本中，找到管理员创建部分
 const username = process.env.ADMIN_USERNAME ?? 'admin';
 const password = process.env.ADMIN_PASSWORD ?? 'admin123';
-db.insert(admins).values({
-  username,
-  passwordHash: bcrypt.hashSync(password, 10),
-  displayName: '管理员',
-}).run();
+
+// 检查是否已存在
+const existing = db.select().from(admins).where(eq(admins.username, username)).get();
+
+if (existing) {
+  // 更新密码
+  db.update(admins)
+    .set({ passwordHash: bcrypt.hashSync(password, 10) })
+    .where(eq(admins.username, username))
+    .run();
+} else {
+  // 插入新管理员
+  db.insert(admins).values({
+    username,
+    passwordHash: bcrypt.hashSync(password, 10),
+    displayName: '管理员',
+  }).run();
+}
 
 // 汇总
 const all = { players, playerStats, careerEntries, matches, news, historyEvents, trophies, admins };

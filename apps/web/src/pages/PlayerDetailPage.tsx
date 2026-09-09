@@ -49,9 +49,12 @@ export default function PlayerDetailPage() {
     );
   }
 
-  const currentSeasonStats = stats?.find((s) => s.season === '2025-26');
-  const totalStats = stats?.find((s) => s.season === '2025-26' && s.competition === 'All');
-  const ability = currentSeasonStats?.ability;
+ // 取最新赛季（按 season 排序取第一个）
+const sortedStats = stats ? [...stats].sort((a, b) => b.season.localeCompare(a.season)) : [];
+const latestStats = sortedStats[0];
+const ability = latestStats?.ability;
+console.log('ability keys:', ability ? Object.keys(ability) : '无');
+const totalStats = latestStats;
 
   return (
     <>
@@ -76,7 +79,7 @@ export default function PlayerDetailPage() {
       {totalStats && (
         <Card padding="md" className="mt-4">
           <h2 className="font-heading font-bold text-lg text-gray-900 mb-4">
-            2025-26 赛季数据
+            {totalStats.season} 赛季数据
           </h2>
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
             <StatItem label="出场" value={totalStats.appearances} color="blue" />

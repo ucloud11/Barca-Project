@@ -130,3 +130,4 @@ export const admins = sqliteTable('admins', {
   passwordHash: text('password_hash').notNull(),
   displayName: text('display_name'),
 });
+

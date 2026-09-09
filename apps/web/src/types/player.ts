@@ -23,7 +23,7 @@ export interface Player {
 }
 
 export interface PlayerAbility {
-  pace: number;
+  speed: number;
   shooting: number;
   passing: number;
   dribbling: number;
